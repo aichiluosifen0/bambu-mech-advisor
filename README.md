@@ -1,6 +1,8 @@
-# Bambu Mech Advisor · 拓竹机械零件打印工艺推荐系统
+# FDM Mech Advisor · 跨品牌机械零件打印工艺推荐系统
 
-面向 Bambu Lab FDM/FFF 打印的机械零件工艺**辅助决策工具**。导入 STEP/STL，定义载荷与约束，获得打印方向、填充与壁层建议、简化强度校核和可追溯报告。
+Cross-brand FDM/FFF print process advisor for mechanical parts. 面向跨品牌 FDM/FFF 打印的机械零件工艺**辅助决策工具**：导入 STEP/STL，定义载荷与约束，获得打印方向、填充与壁层建议、简化强度校核和可追溯报告。
+
+A cross-brand FDM/FFF process advisor with STEP topology picking, print orientation, simplified strength checks, and traceable reports. 项目内置 Bambu Lab 预设，但打印机、耗材和切片软件信息均支持自行录入，不局限于单一品牌。
 
 ![程序界面](docs/images/overview.png)
 
@@ -10,7 +12,7 @@
 
 本项目不把设备和材料信息写死为唯一答案：
 
-- **打印机档案**：可新增自己的打印机，录入品牌型号、构建空间、喷嘴、温度上限、固件版本、兼容材料及资料来源。内置档案只是可编辑起点，不代表已实际验证你的设备。
+- **打印机档案**：可新增任意品牌的 FDM/FFF 打印机，录入品牌型号、构建空间、喷嘴、温度上限、固件版本、兼容材料及资料来源。内置 Bambu Lab 档案只是可编辑预设，不代表已实际验证你的设备，也不限制项目只能用于 Bambu Lab。
 - **材料档案**：以“厂家 + 牌号”为核心标识，可录入拉伸、压缩、层间剪切、热学与工艺参数，并注明测试标准、打印方向、样本数、来源和可信度。
 - **组合工艺配置**：在基础档案之上组合喷嘴与工艺参数，不覆盖原始设备或材料档案。
 - **项目快照**：保存项目实际使用的配置版本和关键参数副本，基础档案后续更新不会静默改写历史项目。

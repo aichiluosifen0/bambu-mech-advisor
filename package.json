@@ -1,8 +1,8 @@
 {
   "name": "bambu-mech-advisor",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
-  "description": "面向 Bambu Lab FDM/FFF 的机械零件打印工艺辅助决策工具",
+  "description": "Cross-brand FDM/FFF print process advisor with STEP topology, orientation, simplified strength checks and reports. 跨品牌 FDM/FFF 打印工艺辅助决策工具。",
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
