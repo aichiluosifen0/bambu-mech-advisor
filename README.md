@@ -1,18 +1,49 @@
+**中文** | [English](README_EN.md)
+
 # FDM Mech Advisor · 跨品牌机械零件打印工艺推荐系统
 
-Cross-brand FDM/FFF print process advisor for mechanical parts. 面向跨品牌 FDM/FFF 打印的机械零件工艺**辅助决策工具**：导入 STEP/STL，定义载荷与约束，获得打印方向、填充与壁层建议、简化强度校核和可追溯报告。
+[![Release](https://img.shields.io/github/v/release/aichiluosifen0/bambu-mech-advisor?style=flat-square)](https://github.com/aichiluosifen0/bambu-mech-advisor/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/aichiluosifen0/bambu-mech-advisor/ci.yml?branch=main&style=flat-square)](https://github.com/aichiluosifen0/bambu-mech-advisor/actions)
+[![Online Demo](https://img.shields.io/badge/Demo-online-brightgreen.svg?style=flat-square)](https://aichiluosifen0.github.io/bambu-mech-advisor/)
 
-A cross-brand FDM/FFF process advisor with STEP topology picking, print orientation, simplified strength checks, and traceable reports. 项目内置 Bambu Lab 预设，但打印机、耗材和切片软件信息均支持自行录入，不局限于单一品牌。
+**跨品牌 FDM/FFF 机械零件打印工艺辅助决策工具。** 导入 STEP/STL，定义载荷与约束，获得打印方向、填充与壁层建议、简化强度校核和可追溯报告。
+
+[在线演示](https://aichiluosifen0.github.io/bambu-mech-advisor/) · [下载离线包](https://github.com/aichiluosifen0/bambu-mech-advisor/releases/latest) · [使用说明](docs/USAGE.md) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/aichiluosifen0/bambu-mech-advisor/issues)
 
 ![程序界面](docs/images/overview.png)
 
-> 本项目不是切片软件，也不是结构安全认证工具。L2 结果是简化理论估算，不能替代有限元分析、材料测试、工程师复核或实际零件验证。
+> **工程边界：** 本项目不是切片软件，也不是结构安全认证工具。L2 结果是简化理论估算，不能替代有限元分析、材料测试、工程师复核或实际零件验证。
 
-## 打印机与耗材信息可自行录入
+## 目录
+
+- [项目定位](#项目定位)
+- [打印机与耗材可自行录入](#打印机与耗材可自行录入)
+- [主要功能](#主要功能)
+- [快速开始](#快速开始)
+- [数据与证据等级](#数据与证据等级)
+- [测试](#测试)
+- [项目结构](#项目结构)
+- [当前不足](#当前不足)
+- [参与贡献](#参与贡献)
+- [许可证](#许可证)
+
+## 项目定位
+
+面向跨品牌 FDM/FFF 设备，把 CAD 几何、工况、设备档案和材料数据转化为可解释的打印工艺建议。项目内置 Bambu Lab 预设，但**不局限于 Bambu Lab**；其他品牌的打印机、耗材和切片软件均可通过档案录入。
+
+核心链路：
+
+```text
+配置档案 → 导入 STEP/STL → 定义载荷与约束 → 兼容性与数据校验
+→ 打印方向 → 简化强度校核 → 填充与壁层 → 报告与实验反馈
+```
+
+## 打印机与耗材可自行录入
 
 本项目不把设备和材料信息写死为唯一答案：
 
-- **打印机档案**：可新增任意品牌的 FDM/FFF 打印机，录入品牌型号、构建空间、喷嘴、温度上限、固件版本、兼容材料及资料来源。内置 Bambu Lab 档案只是可编辑预设，不代表已实际验证你的设备，也不限制项目只能用于 Bambu Lab。
+- **打印机档案**：可新增任意品牌的 FDM/FFF 打印机，录入品牌型号、构建空间、喷嘴、温度上限、固件版本、兼容材料及资料来源。内置 Bambu Lab 档案只是可编辑预设，不代表已实际验证你的设备。
 - **材料档案**：以“厂家 + 牌号”为核心标识，可录入拉伸、压缩、层间剪切、热学与工艺参数，并注明测试标准、打印方向、样本数、来源和可信度。
 - **组合工艺配置**：在基础档案之上组合喷嘴与工艺参数，不覆盖原始设备或材料档案。
 - **项目快照**：保存项目实际使用的配置版本和关键参数副本，基础档案后续更新不会静默改写历史项目。
@@ -43,7 +74,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 必须通过 HTTP 打开，不能直接双击 `index.html`，否则浏览器无法正常加载 WASM。请保持 `index.html`、`three.min.js`、`occt-js/` 和 `occt/` 的目录结构不变。
 
-也可以下载 [ Releases ](https://github.com/aichiluosifen0/bambu-mech-advisor/releases) 中的 **offline ZIP**，解压后按同样方式启动。
+也可以下载 [Releases](https://github.com/aichiluosifen0/bambu-mech-advisor/releases/latest) 中的 **offline ZIP**，解压后按同样方式启动。
 
 ## 数据与证据等级
 
@@ -100,10 +131,13 @@ licenses/                     第三方许可文本
 - **单机单用户形态**：配置与项目主要保存在浏览器 localStorage，尚未提供多人协作、云端同步、权限管理或自动切片软件集成。
 - **工程文件不含 CAD 本体**：恢复前需重新导入相同模型；模型哈希不匹配时不会绑定旧载荷。
 
-完整边界见[使用说明](docs/USAGE.md)。
+## 参与贡献
+
+欢迎通过 [Issues](https://github.com/aichiluosifen0/bambu-mech-advisor/issues) 反馈问题。提交改动前请运行测试，并阅读[贡献指南](CONTRIBUTING.md)。
+
+[![Issues](https://img.shields.io/github/issues/aichiluosifen0/bambu-mech-advisor.svg?style=flat-square)](https://github.com/aichiluosifen0/bambu-mech-advisor/issues)
+[![Last Commit](https://img.shields.io/github/last-commit/aichiluosifen0/bambu-mech-advisor.svg?style=flat-square)](https://github.com/aichiluosifen0/bambu-mech-advisor/commits/main)
 
 ## 许可证
 
 原创代码采用 [MIT](LICENSE)。第三方组件采用各自许可证，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
-
-欢迎通过 [Issues](https://github.com/aichiluosifen0/bambu-mech-advisor/issues) 反馈问题；贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)。

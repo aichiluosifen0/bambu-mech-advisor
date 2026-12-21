@@ -15,6 +15,7 @@ FILES = [
     "occt/occt-import-js.js",
     "occt/occt-import-js.wasm",
     "README.md",
+    "README_EN.md",
     "CHANGELOG.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",

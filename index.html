@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>跨品牌机械零件打印工艺推荐系统 v0.2.2</title>
+<title>跨品牌机械零件打印工艺推荐系统 v0.2.3</title>
 <style>
 :root{
   --bg:#f4f6f8; --panel:#ffffff; --line:#e2e6eb; --line2:#cfd6de;
@@ -221,7 +221,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 <body>
 
 <header class="topbar">
-  <div class="brand">机械零件打印工艺推荐<small>Cross-brand FDM/FFF Advisor · v0.2.2</small></div>
+  <div class="brand">机械零件打印工艺推荐<small>Cross-brand FDM/FFF Advisor · v0.2.3</small></div>
   <div class="ctxbar" id="ctxbar"></div>
   <button class="btn sm" onclick="App.exportJSON()">导出数据</button>
   <button class="btn sm" onclick="App.openImport()">导入数据</button>
@@ -257,7 +257,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
    ================================================================ */
 const SCHEMA_VERSION = '0.1.0';
 const RULES_VERSION  = 'r0.1.0';
-const APP_VERSION    = '0.2.2';
+const APP_VERSION    = '0.2.3';
 
 function kernelMissMsg(){
   const miss=(window.__localMiss||[]).join('、');
