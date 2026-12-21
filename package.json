@@ -1,6 +1,6 @@
 {
   "name": "bambu-mech-advisor",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "面向 Bambu Lab FDM/FFF 的机械零件打印工艺辅助决策工具",
   "license": "MIT",
